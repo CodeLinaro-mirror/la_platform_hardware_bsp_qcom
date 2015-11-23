@@ -57,9 +57,32 @@ DEVICE_PACKAGES += \
 DEVICE_PACKAGES += \
 	bootctrl.msm8916
 
+# Audio feature flags.
+BOARD_USES_ALSA_AUDIO := true
+AUDIO_FEATURE_ENABLED_EXTN_RESAMPLER := true
+AUDIO_FEATURE_ENABLED_HFP := true
+AUDIO_FEATURE_ENABLED_MULTI_VOICE_SESSIONS := true
+AUDIO_FEATURE_ENABLED_VOICE_CONCURRENCY := true
+AUDIO_FEATURE_ENABLED_WFD_CONCURRENCY := true
+BOARD_USES_SRS_TRUEMEDIA := true
+AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := true
+AUDIO_FEATURE_ENABLED_ACDB_LICENSE := true
+DOLBY_DAP_HW_QDSP_HAL_API := true
+DOLBY_UDC_MULTICHANNEL_PCM_OFFLOAD := false
+MM_AUDIO_ENABLED_FTM := true
+MM_AUDIO_ENABLED_SAFX := true
+TARGET_USES_QCOM_MM_AUDIO := true
+
 # Include Qualcomm Audio HAL implementation.
 DEVICE_PACKAGES += \
 	audio.primary.msm8916
+
+# Install DragonBoard-specific audio policy, audio effects config, media codecs and mixer path files.
+PRODUCT_COPY_FILES += \
+  hardware/bsp/qcom/soc/msm8916/audio-config/audio_policy.conf:system/etc/audio_policy.conf \
+  hardware/bsp/qcom/soc/msm8916/audio-config/audio_effects.conf:system/etc/audio_effects.conf \
+  hardware/bsp/qcom/soc/msm8916/audio-config/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml \
+  hardware/bsp/qcom/soc/msm8916/audio-config/media_codecs_8916.xml:system/etc/media_codecs.xml
 
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
