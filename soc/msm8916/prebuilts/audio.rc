@@ -31,9 +31,11 @@ on post-fs
 service rmt_storage /system/bin/rmt_storage
     class core
     user root
+    group system wakelock
     disabled
 
 service qmuxd /system/bin/qmuxd
     class main
     user root
+    group radio audio bluetooth wakelock gps
     disabled
