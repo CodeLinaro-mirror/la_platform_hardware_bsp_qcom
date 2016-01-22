@@ -38,9 +38,9 @@ BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_FLASH_BLOCK_SIZE := 131072
 
 PRODUCT_COPY_FILES += \
-  $(LOCAL_PATH)/init.msm8916.rc:root/init.msm8916.rc \
-  system/core/rootdir/init.usb.rc:root/init.usb.rc \
-  system/core/rootdir/ueventd.rc:root/ueventd.rc \
+	$(LOCAL_PATH)/init.msm8916.rc:root/init.msm8916.rc \
+	system/core/rootdir/init.usb.rc:root/init.usb.rc \
+	system/core/rootdir/ueventd.rc:root/ueventd.rc \
 
 # TODO: Move common/prebuilts/sepolicy include to audio_prebuilts.mk
 BOARD_SEPOLICY_DIRS += \
@@ -80,12 +80,16 @@ TARGET_USES_QCOM_MM_AUDIO := true
 DEVICE_PACKAGES += \
 	audio.primary.msm8916
 
+# Include Qualcomm Lights HAL implementation.
+DEVICE_PACKAGES += \
+	lights.msm8916 \
+
 # Install DragonBoard-specific audio policy, audio effects config, media codecs and mixer path files.
 PRODUCT_COPY_FILES += \
-  hardware/bsp/qcom/soc/msm8916/audio-config/audio_policy.conf:system/etc/audio_policy.conf \
-  hardware/bsp/qcom/soc/msm8916/audio-config/audio_effects.conf:system/etc/audio_effects.conf \
-  hardware/bsp/qcom/soc/msm8916/audio-config/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml \
-  hardware/bsp/qcom/soc/msm8916/audio-config/media_codecs_8916.xml:system/etc/media_codecs.xml
+	hardware/bsp/qcom/soc/msm8916/audio-config/audio_policy.conf:system/etc/audio_policy.conf \
+	hardware/bsp/qcom/soc/msm8916/audio-config/audio_effects.conf:system/etc/audio_effects.conf \
+	hardware/bsp/qcom/soc/msm8916/audio-config/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml \
+	hardware/bsp/qcom/soc/msm8916/audio-config/media_codecs_8916.xml:system/etc/media_codecs.xml
 
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
