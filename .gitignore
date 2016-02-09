@@ -1,0 +1,5 @@
+#Except soc/ peripheral/ treat everything as seperate projects
+/*
+/*/
+!/peripheral/
+!/soc/
