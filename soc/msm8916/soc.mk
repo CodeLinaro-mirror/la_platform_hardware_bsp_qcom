@@ -96,6 +96,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/prebuilts/qseecom.rc:system/etc/init/qseecom.rc \
 
+# Include Bluetooth prebuilts.
+PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/prebuilts/bluetooth.rc:system/etc/init/bluetooth.rc \
+	$(LOCAL_PATH)/prebuilts/init.msm.bt.sh:system/etc/init.msm.bt.sh \
+
 PRODUCT_LIBRARY_PATH := $(TOP)/vendor/bsp/qcom/device/dragonboard/linux_410c_board_support_package_LA.BR.1.2.4_rb1.10
 
 # Audio daemons.
@@ -119,10 +124,16 @@ PRODUCT_COPY_FILES += \
 	$(PRODUCT_LIBRARY_PATH)/lib/libsmemlog.so:/system/lib/libsmemlog.so \
 	$(PRODUCT_LIBRARY_PATH)/lib/libxml.so:/system/lib/libxml.so \
 
+# Bluetooth binaries.
+PRODUCT_COPY_FILES += \
+	$(PRODUCT_LIBRARY_PATH)/bin/btnvtool:/system/bin/btnvtool \
+	$(PRODUCT_LIBRARY_PATH)/bin/hci_qcomm_init:/system/bin/hci_qcomm_init \
+
 # Bluetooth libs.
 PRODUCT_COPY_FILES += \
 	$(PRODUCT_LIBRARY_PATH)/lib/libbtnv.so:/system/lib/libbtnv.so \
 	$(PRODUCT_LIBRARY_PATH)/lib/libbt-vendor.so:/system/lib/libbt-vendor.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/libqcci_legacy.so:/system/lib/libqcci_legacy.so \
 
 # QSEE libs.
 PRODUCT_COPY_FILES += \
