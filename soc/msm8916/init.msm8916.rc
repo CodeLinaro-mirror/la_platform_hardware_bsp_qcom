@@ -32,3 +32,7 @@ on fs
     mount vfat /dev/block/platform/soc.0/7824900.sdhci/by-name/modem /firmware ro context=u:object_r:firmware_file:s0,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337
     chown bluetooth net_bt_stack /dev/smd2
     chown bluetooth net_bt_stack /dev/smd3
+    chown system system /dev/ion
+    chown system drmrpc /dev/qseecom
+    chmod 0664 /dev/ion
+    chmod 0660 /dev/qseecom
