@@ -50,6 +50,7 @@ int setActiveBootSlot(boot_control_module_t *module, unsigned slot);
 int setSlotAsUnbootable(struct boot_control_module *module, unsigned slot);
 int isSlotBootable(struct boot_control_module *module, unsigned slot);
 const char* getSuffix(boot_control_module_t *module, unsigned slot);
+int isSlotMarkedSuccessful(struct boot_control_module *module, unsigned slot);
 
 }; //namespace qcom_boot_control
 #endif
