@@ -17,10 +17,10 @@ on post-fs
     mkdir /dev/block/bootdevice
     mkdir /dev/block/bootdevice/by-name
     symlink /dev/block/mmcblk0p1 /dev/block/bootdevice/by-name/modem
-    symlink /dev/block/mmcblk0p12 /dev/block/bootdevice/by-name/modemst1
-    symlink /dev/block/mmcblk0p13 /dev/block/bootdevice/by-name/modemst2
-    symlink /dev/block/mmcblk0p2 /dev/block/bootdevice/by-name/fsg
-    symlink /dev/block/mmcblk0p15 /dev/block/bootdevice/by-name/fsc
+    symlink /dev/block/mmcblk0p11 /dev/block/bootdevice/by-name/modemst1
+    symlink /dev/block/mmcblk0p12 /dev/block/bootdevice/by-name/modemst2
+    symlink /dev/block/mmcblk0p17 /dev/block/bootdevice/by-name/fsg
+    symlink /dev/block/mmcblk0p14 /dev/block/bootdevice/by-name/fsc
 
     start rmt_storage
     start qmuxd

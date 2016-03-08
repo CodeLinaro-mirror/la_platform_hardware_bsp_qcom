@@ -14,8 +14,7 @@
 # limitations under the License.
 #
 
-# TODO(leecam): Make this automatic.
-LOCAL_PATH := hardware/bsp/qcom/soc/msm8916
+LOCAL_PATH := hardware/bsp/qcom/soc/msm8909
 
 # Arm32 device.
 TARGET_ARCH := arm
@@ -28,14 +27,14 @@ TARGET_KERNEL_ARCH := $(TARGET_ARCH)
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
 
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=msm8916 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk androidboot.selinux=enforcing
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=msm8909 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk androidboot.selinux=enforcing
 
 TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_FLASH_BLOCK_SIZE := 131072
 
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/init.msm8916.rc:root/init.msm8916.rc \
+	$(LOCAL_PATH)/init.msm8909.rc:root/init.msm8909.rc \
 	system/core/rootdir/init.usb.rc:root/init.usb.rc \
 	system/core/rootdir/ueventd.rc:root/ueventd.rc \
 
@@ -46,7 +45,14 @@ BOARD_SEPOLICY_DIRS += \
 
 # Set up the local kernel.
 TARGET_KERNEL_SRC := hardware/bsp/kernel/qcom/qcom-msm-3.10
-TARGET_KERNEL_DEFCONFIG := msm8916-perf_defconfig
+ifeq ($(TARGET_KERNEL_DEFCONFIG),)
+    ifeq ($(TARGET_BUILD_VARIANT),user)
+        TARGET_KERNEL_DEFCONFIG := msm8909-perf_defconfig
+    else
+        TARGET_KERNEL_DEFCONFIG := msm8909_defconfig
+    endif
+endif
+
 $(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc.kconf))
 
 # Default Keystore HAL.
@@ -55,7 +61,7 @@ DEVICE_PACKAGES += \
 
 # Include Qualcomm Bool Control HAL.
 DEVICE_PACKAGES += \
-	bootctrl.msm8916
+	bootctrl.$(soc_name)
 
 # Audio feature flags.
 BOARD_USES_ALSA_AUDIO := true
@@ -75,48 +81,34 @@ TARGET_USES_QCOM_MM_AUDIO := true
 
 # Include Qualcomm Audio HAL implementation.
 DEVICE_PACKAGES += \
-	audio.primary.msm8916
+	audio.primary.$(soc_name)
 
-# Include Qualcomm Lights HAL implementation.
-DEVICE_PACKAGES += \
-	lights.msm8916 \
-
-# Install DragonBoard-specific audio policy, audio effects config, media codecs and mixer path files.
+# Install device-specific audio policy, audio effects config, media codecs and mixer path files.
 PRODUCT_COPY_FILES += \
-	hardware/bsp/qcom/soc/msm8916/audio-config/audio_policy.conf:system/etc/audio_policy.conf \
-	hardware/bsp/qcom/soc/msm8916/audio-config/audio_effects.conf:system/etc/audio_effects.conf \
-	hardware/bsp/qcom/soc/msm8916/audio-config/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml \
-	hardware/bsp/qcom/soc/msm8916/audio-config/media_codecs_8916.xml:system/etc/media_codecs.xml
+	$(LOCAL_PATH)/audio-config/audio_policy.conf:system/etc/audio_policy.conf \
+	$(LOCAL_PATH)/audio-config/audio_effects.conf:system/etc/audio_effects.conf \
+	$(LOCAL_PATH)/audio-config/mixer_paths.xml:system/etc/mixer_paths.xml \
+	$(LOCAL_PATH)/audio-config/media_codecs_8909.xml:system/etc/media_codecs.xml
 
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/prebuilts/audio.rc:system/etc/init/audio.rc \
 
-PRODUCT_LIBRARY_PATH := $(TOP)/vendor/bsp/qcom/device/dragonboard/linux_410c_board_support_package_LA.BR.1.2.4_rb1.10
+#Install pre built BSP if present.
+PRODUCT_LIBRARY_PATH := $(TOP)/vendor/bsp/qcom/device/$(PRODUCT_DEVICE)/board_support_package
+SYSTEM_BINS    :=  $(wildcard $(PRODUCT_LIBRARY_PATH)/bin/*)
+SYSTEM_LIBS    :=  $(wildcard $(PRODUCT_LIBRARY_PATH)/lib/*.so)
+ETC_FIRMWARE   :=  $(wildcard $(PRODUCT_LIBRARY_PATH)/etc/firmware/*)
 
-# Audio daemons.
-PRODUCT_COPY_FILES += \
-	$(PRODUCT_LIBRARY_PATH)/bin/rmt_storage:/system/bin/rmt_storage \
-	$(PRODUCT_LIBRARY_PATH)/bin/qmuxd:/system/bin/qmuxd \
+#System bins.
+PRODUCT_COPY_FILES += $(foreach file,$(SYSTEM_BINS),\
+        $(file):/system/bin/$(notdir $(file))) \
 
-# Audio libs.
-PRODUCT_COPY_FILES += \
-	$(PRODUCT_LIBRARY_PATH)/lib/libconfigdb.so:/system/lib/libconfigdb.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libdiag.so:/system/lib/libdiag.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libdsutils.so:/system/lib/libdsutils.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libidl.so:/system/lib/libidl.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libmdmdetect.so:/system/lib/libmdmdetect.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libqmi.so:/system/lib/libqmi.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libqmi_client_qmux.so:/system/lib/libqmi_client_qmux.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libqmi_common_so.so:/system/lib/libqmi_common_so.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libqmi_csi.so:/system/lib/libqmi_csi.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libqmi_encdec.so:/system/lib/libqmi_encdec.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libqmiservices.so:/system/lib/libqmiservices.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libsmemlog.so:/system/lib/libsmemlog.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libxml.so:/system/lib/libxml.so \
+#system libs.
+PRODUCT_COPY_FILES += $(foreach file,$(SYSTEM_LIBS),\
+        $(file):/system/lib/$(notdir $(file))) \
 
-# Bluetooth libs.
-PRODUCT_COPY_FILES += \
-	$(PRODUCT_LIBRARY_PATH)/lib/libbtnv.so:/system/lib/libbtnv.so \
-	$(PRODUCT_LIBRARY_PATH)/lib/libbt-vendor.so:/system/lib/libbt-vendor.so \
+#etc firmware.
+PRODUCT_COPY_FILES += $(foreach file,$(ETC_FIRMWARE),\
+        $(file):/system/etc/firmware/$(notdir $(file))) \
 

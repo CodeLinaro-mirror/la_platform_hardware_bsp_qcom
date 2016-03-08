@@ -4,10 +4,10 @@
 
 # Files and symlinks used by qmuxd and rmt_storage.
 /dev/block/mmcblk0p1                                   u:object_r:modem_efs_partition_device:s0
+/dev/block/mmcblk0p11                                  u:object_r:modem_efs_partition_device:s0
 /dev/block/mmcblk0p12                                  u:object_r:modem_efs_partition_device:s0
-/dev/block/mmcblk0p13                                  u:object_r:modem_efs_partition_device:s0
-/dev/block/mmcblk0p15                                  u:object_r:modem_efs_partition_device:s0
-/dev/block/mmcblk0p2                                   u:object_r:modem_efs_partition_device:s0
+/dev/block/mmcblk0p14                                  u:object_r:modem_efs_partition_device:s0
+/dev/block/mmcblk0p17                                  u:object_r:modem_efs_partition_device:s0
 /dev/block/bootdevice/by-name/modemst1                 u:object_r:modem_efs_partition_device:s0
 /dev/block/bootdevice/by-name/modemst2                 u:object_r:modem_efs_partition_device:s0
 /dev/block/bootdevice/by-name/fsg                      u:object_r:modem_efs_partition_device:s0

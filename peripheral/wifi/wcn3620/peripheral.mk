@@ -15,7 +15,7 @@
 #
 
 WLAN_BSP_SRC = hardware/bsp/qcom/peripheral/wifi/wcn3620
-WLAN_BIN_SRC = device/qcom/$(PRODUCT_DEVICE)/firmware/wlan/prima/
+WLAN_BIN_SRC = device/qcom/$(TARGET_DEVICE)/firmware/wlan/prima/
 FIRMWARE_DST = system/vendor/firmware
 
 # WiFi driver -- loaded by drivers/staging/prima.
