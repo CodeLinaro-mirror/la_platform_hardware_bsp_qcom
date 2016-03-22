@@ -53,7 +53,7 @@ $(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc.kconf))
 DEVICE_PACKAGES += \
 	keystore.default
 
-# Include Qualcomm Bool Control HAL.
+# Include Bool Control HAL.
 DEVICE_PACKAGES += \
 	bootctrl.msm8916
 
@@ -73,11 +73,11 @@ MM_AUDIO_ENABLED_FTM := true
 MM_AUDIO_ENABLED_SAFX := true
 TARGET_USES_QCOM_MM_AUDIO := true
 
-# Include Qualcomm Audio HAL implementation.
+# Include Audio HAL implementation.
 DEVICE_PACKAGES += \
 	audio.primary.msm8916
 
-# Include Qualcomm Lights HAL implementation.
+# Include Lights HAL implementation.
 DEVICE_PACKAGES += \
 	lights.msm8916 \
 
@@ -91,6 +91,10 @@ PRODUCT_COPY_FILES += \
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/prebuilts/audio.rc:system/etc/init/audio.rc \
+
+# Include prebuilts to support keymaster.
+PRODUCT_COPY_FILES += \
+	$(LOCAL_PATH)/prebuilts/qseecom.rc:system/etc/init/qseecom.rc \
 
 PRODUCT_LIBRARY_PATH := $(TOP)/vendor/bsp/qcom/device/dragonboard/linux_410c_board_support_package_LA.BR.1.2.4_rb1.10
 
@@ -120,3 +124,22 @@ PRODUCT_COPY_FILES += \
 	$(PRODUCT_LIBRARY_PATH)/lib/libbtnv.so:/system/lib/libbtnv.so \
 	$(PRODUCT_LIBRARY_PATH)/lib/libbt-vendor.so:/system/lib/libbt-vendor.so \
 
+# QSEE libs.
+PRODUCT_COPY_FILES += \
+	$(PRODUCT_LIBRARY_PATH)/lib/libQSEEComAPI.so:/system/lib/libQSEEComAPI.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/libQSEEComAPIStaticHelper.so:/system/lib/libQSEEComAPIStaticHelper.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/librpmb.so:/system/lib/librpmb.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/librpmbStaticHelper.so:/system/lib/librpmbStaticHelper.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/libssd.so:/system/lib/libssd.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/libssdStaticHelper.so:/system/lib/libssdStaticHelper.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/libdrmfs.so:/system/lib/libdrmfs.so \
+	$(PRODUCT_LIBRARY_PATH)/lib/libdrmtime.so:/system/lib/libdrmtime.so \
+
+# QSEECom daemons.
+PRODUCT_COPY_FILES += \
+	$(PRODUCT_LIBRARY_PATH)/bin/qseecomd:/system/bin/qseecomd \
+	$(PRODUCT_LIBRARY_PATH)/bin/qseecomd_static:/system/bin/qseecomd_static \
+
+# Include keystore library.
+PRODUCT_COPY_FILES += \
+	$(PRODUCT_LIBRARY_PATH)/lib/hw/keystore.msm8916.so:/system/lib/hw/keystore.msm8916.so
