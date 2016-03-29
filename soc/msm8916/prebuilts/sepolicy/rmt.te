@@ -1,4 +1,4 @@
-# remote storage process
+# Remote storage process.
 type rmt, domain;
 type rmt_exec, exec_type, file_type;
 
@@ -25,8 +25,7 @@ allow rmt root_block_device:blk_file r_file_perms;
 allow rmt modem_block_device:blk_file rw_file_perms;
 allow rmt block_device:dir search;
 
-unix_socket_connect(rmt, property, init)
-allow rmt ctl_default_prop:property_service set;
+set_prop(rmt, ctl_default_prop)
 
 allow rmt proc:dir search;
 allow rmt sysfs:dir r_dir_perms;
