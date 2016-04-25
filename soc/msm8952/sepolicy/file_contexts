@@ -4,3 +4,25 @@
 # Bluetooth memory devices
 /dev/smd2 u:object_r:bluetoothtbd_device:s0
 /dev/smd3 u:object_r:bluetoothtbd_device:s0
+
+##################################
+# Dev nodes
+#
+
+# Camera
+/dev/media([0-9])+                u:object_r:video_device:s0
+/dev/jpeg[0-9]*                   u:object_r:video_device:s0
+/dev/v4l-subdev.*                 u:object_r:video_device:s0
+
+# Graphics
+/dev/kgsl-3d0                     u:object_r:gpu_device:s0
+
+###################################
+# System files
+#
+
+/system/bin/mm-qcamera-daemon     u:object_r:mm-qcamerad_exec:s0
+###################################
+# data files
+#
+/data/camera(/.*)?                u:object_r:camera_socket:s0
