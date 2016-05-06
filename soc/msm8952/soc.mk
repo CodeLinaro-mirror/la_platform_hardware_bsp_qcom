@@ -77,7 +77,7 @@ MM_AUDIO_ENABLED_SAFX := true
 TARGET_USES_QCOM_MM_AUDIO := true
 
 # Include Qualcomm Audio HAL implementation.
-#DEVICE_PACKAGES += \
+DEVICE_PACKAGES += \
 	audio.primary.$(soc_name)
 
 # Install device-specific audio policy, audio effects config, media codecs and mixer path files.
