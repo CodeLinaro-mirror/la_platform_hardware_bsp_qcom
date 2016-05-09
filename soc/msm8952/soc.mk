@@ -57,7 +57,7 @@ $(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc.kconf))
 DEVICE_PACKAGES += \
 	keystore.default
 
-# Include Qualcomm Bool Control HAL.
+# Include Bool Control HAL.
 DEVICE_PACKAGES += \
 	bootctrl.$(soc_name)
 
@@ -77,7 +77,7 @@ MM_AUDIO_ENABLED_FTM := true
 MM_AUDIO_ENABLED_SAFX := true
 TARGET_USES_QCOM_MM_AUDIO := true
 
-# Include Qualcomm Audio HAL implementation.
+# Include Audio HAL implementation.
 DEVICE_PACKAGES += \
 	audio.primary.$(soc_name)
 
@@ -97,6 +97,25 @@ PRODUCT_COPY_FILES += \
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/prebuilts/audio.rc:system/etc/init/audio.rc \
+
+# Camera HAL.
+DEVICE_PACKAGES += \
+       camera.$(soc_name) \
+       libskia \
+       libgif \
+       libsfntly \
+       libwebp-decode \
+       libft2
+
+# Gralloc HAL.
+DEVICE_PACKAGES += \
+       gralloc.$(soc_name) \
+       gralloc.default \
+       libmemalloc
+
+# Display utils library.
+DEVICE_PACKAGES += \
+       libqdutils
 
 #Install pre built BSP if present.
 PRODUCT_LIBRARY_PATH := $(TOP)/vendor/bsp/qcom/device/$(PRODUCT_DEVICE)/board_support_package
