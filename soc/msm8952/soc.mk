@@ -38,6 +38,7 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/init.msm8952.rc:root/init.msm8952.rc \
+	$(LOCAL_PATH)/ueventd.msm8952.rc:root/ueventd.msm8952.rc \
 	system/core/rootdir/init.usb.rc:root/init.usb.rc \
 	system/core/rootdir/ueventd.rc:root/ueventd.rc \
 

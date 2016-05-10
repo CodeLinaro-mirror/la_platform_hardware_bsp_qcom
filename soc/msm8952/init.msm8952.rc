@@ -14,16 +14,14 @@
 # limitations under the License.
 #
 
-# TODO(ralphnathan): Determine why 0771 (b/24072709)
 on early-init
-    mkdir /firmware 0771 system system
-    mkdir /dsp 0771 media media
+    mkdir /firmware 0700 system system
+    mkdir /dsp 0700 media media
 on init
     symlink /dev/block/platform/soc.0/7824900.sdhci/by-name /dev/block/by-name
     write /sys/class/android_usb/android0/iSerial ${ro.serialno}
 
 on fs
-    wait /dev/block/platform/soc.0/7824900.sdhci
     mount_all /fstab.${ro.hardware}
     mkdir /dev/usb-ffs 0770 shell shell
     mkdir /dev/usb-ffs/adb 0770 shell shell
@@ -39,3 +37,15 @@ on fs
 
     chown bluetooth net_bt_stack /dev/smd2
     chown bluetooth net_bt_stack /dev/smd3
+
+on post-fs-data
+    mkdir /data/camera 0770 media camera
+    mkdir /data/misc/camera 0771 camera camera
+
+#start camera server as daemon
+service qcamerasvr /system/bin/mm-qcamera-daemon
+    class late_start
+    user camera
+    group camera system inet input graphics
+
+    start qcamerasvr
