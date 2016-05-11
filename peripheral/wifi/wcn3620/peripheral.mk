@@ -21,7 +21,6 @@ FIRMWARE_DST = system/vendor/firmware
 # WiFi driver -- loaded by drivers/staging/prima.
 WLAN_FIRMWARE_DST = $(FIRMWARE_DST)/wlan/prima
 PRIMA_FILES = \
-  WCNSS_cfg.dat \
   WCNSS_qcom_cfg.ini \
   WCNSS_qcom_wlan_nv.bin \
   WCNSS_wlan_dictionary.dat
