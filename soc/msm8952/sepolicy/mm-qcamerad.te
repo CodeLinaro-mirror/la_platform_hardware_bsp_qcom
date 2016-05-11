@@ -25,6 +25,8 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+unix_socket_send(mediaserver, camera, mm-qcamerad)
+
 type mm-qcamerad, domain;
 type mm-qcamerad_exec, exec_type, file_type;
 init_daemon_domain(mm-qcamerad)
@@ -36,14 +38,19 @@ userdebug_or_eng(`
   allow mm-qcamerad node:tcp_socket node_bind;
   allow mm-qcamerad port:tcp_socket name_bind;
   allow mm-qcamerad self:tcp_socket { accept listen };
-  allow mm-qcamerad camera_data_file:file create_file_perms;
+  allow mm-qcamerad sysfs:file rw_file_perms;
+  allow mm-qcamerad tmpfs:chr_file rw_file_perms;
+  allow mm-qcamerad ion_device:chr_file rw_file_perms;
 ')
 
 #Communicate with user land process through domain socket
 allow mm-qcamerad camera_socket:sock_file { create unlink write };
-allow mm-qcamerad camera_socket:dir w_dir_perms;
+allow mm-qcamerad camera_socket:dir rw_dir_perms;
 
 allow mm-qcamerad self:process execmem;
+
+#Allow mm-qcamerad to set camera properties
+set_prop(mm-qcamerad,camera_prop);
 
 # Interact with other media devices
 allow mm-qcamerad video_device:dir r_dir_perms;

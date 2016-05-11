@@ -25,17 +25,25 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-allow mediaserver video_device:chr_file rw_file_perms;
 unix_socket_send(mediaserver, camera, mm-qcamerad)
-
 allow mediaserver self:socket create_socket_perms;
 
 qmux_socket(mediaserver)
-allow mediaserver camera_data_file:sock_file w_file_perms;
+allow mediaserver camera_data_file:sock_file rw_file_perms;
 
 userdebug_or_eng(`
-  allow mediaserver camera_data_file:dir rw_dir_perms;
-  allow mediaserver camera_data_file:file create_file_perms;
+  # Interact with other media devices
+  allow mediaserver { video_device sensors_device }:chr_file rw_file_perms;
+  allow mediaserver media_data_file:dir create_dir_perms;
+  allow mediaserver media_data_file:file create_file_perms;
+  allow mediaserver video_device:dir r_dir_perms;
+  allow mediaserver sysfs:file rw_file_perms;
+  allow mediaserver tmpfs:chr_file rw_file_perms;
+  allow mediaserver ion_device:chr_file rw_file_perms;
+  # Camera data
+  r_dir_file(mediaserver, camera_data_file)
+  allow mediaserver cameraproxy_service:service_manager find;
+  allow mediaserver permission_service:service_manager find;
 ')
 
 # Allow mediaserver to create socket files for audio arbitration
@@ -43,4 +51,6 @@ allow mediaserver audio_data_file:sock_file { create setattr unlink };
 allow mediaserver audio_data_file:dir remove_name;
 
 #Allow mediaserver to set camera properties
-allow mediaserver camera_prop:property_service set;
+set_prop(mediaserver, camera_prop);
+#allow IPCam service
+allow mediaserver qipcam_service:service_manager add;
