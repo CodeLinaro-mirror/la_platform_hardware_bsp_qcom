@@ -22,6 +22,7 @@
 #
 
 /system/bin/mm-qcamera-daemon     u:object_r:mm-qcamerad_exec:s0
+/system/vendor/bin/concam-webserver-zygote u:object_r:concam_exec:s0
 ###################################
 # data files
 #
