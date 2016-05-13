@@ -49,3 +49,9 @@ service qcamerasvr /system/bin/mm-qcamera-daemon
     group camera system inet input graphics
 
     start qcamerasvr
+
+#start concam webserver
+service concam /system/vendor/bin/concam-webserver-zygote
+    class main
+    user  media
+    group media camera audio inet
