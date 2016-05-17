@@ -117,6 +117,15 @@ DEVICE_PACKAGES += \
 DEVICE_PACKAGES += \
        libqdutils
 
+# Media libraries.
+DEVICE_PACKAGES += \
+       libOmxCore \
+       libmm-omxcore \
+       libstagefrighthw \
+       libOmxVdec \
+       libOmxVenc \
+       libc2dcolorconvert
+
 #Install pre built BSP if present.
 PRODUCT_LIBRARY_PATH := $(TOP)/vendor/bsp/qcom/device/$(PRODUCT_DEVICE)/board_support_package
 SYSTEM_BINS    :=  $(wildcard $(PRODUCT_LIBRARY_PATH)/bin/*)
