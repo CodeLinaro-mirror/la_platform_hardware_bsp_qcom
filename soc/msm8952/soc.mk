@@ -92,6 +92,7 @@ PRODUCT_COPY_FILES += \
 	device/qcom/apq8076/mixer_paths_wcd9326.xml:system/etc/mixer_paths_wcd9326.xml \
 	device/qcom/apq8076/mixer_paths_wcd9330.xml:system/etc/mixer_paths_wcd9330.xml \
 	device/qcom/apq8076/mixer_paths_wcd9335.xml:system/etc/mixer_paths_wcd9335.xml \
+	device/qcom/apq8076/media/media_codecs_performance_8952.xml:system/etc/media_codecs_performance.xml \
 	device/qcom/apq8076/media/media_codecs_8952.xml:system/etc/media_codecs.xml
 
 # Include prebuilts to detect audio devices.
