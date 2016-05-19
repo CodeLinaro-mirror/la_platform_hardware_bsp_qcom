@@ -76,7 +76,6 @@ DOLBY_UDC_MULTICHANNEL_PCM_OFFLOAD := false
 MM_AUDIO_ENABLED_FTM := true
 MM_AUDIO_ENABLED_SAFX := true
 TARGET_USES_QCOM_MM_AUDIO := true
-
 # Include Audio HAL implementation.
 DEVICE_PACKAGES += \
 	audio.primary.$(soc_name)
@@ -98,6 +97,10 @@ PRODUCT_COPY_FILES += \
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/prebuilts/audio.rc:system/etc/init/audio.rc \
+
+# Include prebuilts to support keymaster v1.
+PRODUCT_COPY_FILES += \
+        $(LOCAL_PATH)/prebuilts/qseecom.rc:system/etc/init/qseecom.rc \
 
 # Camera HAL.
 DEVICE_PACKAGES += \
@@ -148,4 +151,3 @@ PRODUCT_COPY_FILES += $(foreach file,$(SYSTEM_LIBS_64),\
 #etc firmware.
 PRODUCT_COPY_FILES += $(foreach file,$(ETC_FIRMWARE),\
         $(file):/system/etc/firmware/$(notdir $(file))) \
-
