@@ -16,25 +16,7 @@
 
 LOCAL_PATH := hardware/bsp/qcom/soc/msm8952
 
-# Arm32 device.
-TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_CPU_VARIANT := cortex-a53
-TARGET_CPU_ABI := armeabi-v7a
-TARGET_CPU_ABI2 := armeabi
-TARGET_KERNEL_ARCH := $(TARGET_ARCH)
-
-TARGET_NO_BOOTLOADER := false
-TARGET_NO_KERNEL := false
-
-
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=msm8952 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk androidboot.selinux=enforcing
-
-TARGET_USERIMAGES_USE_EXT4 := true
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_FLASH_BLOCK_SIZE := 131072
 
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/init.msm8952.rc:root/init.msm8952.rc \
@@ -42,15 +24,21 @@ PRODUCT_COPY_FILES += \
 	system/core/rootdir/init.usb.rc:root/init.usb.rc \
 	system/core/rootdir/ueventd.rc:root/ueventd.rc \
 
-# TODO: Move common/prebuilts/sepolicy include to audio_prebuilts.mk
 BOARD_SEPOLICY_DIRS += \
 	$(LOCAL_PATH)/sepolicy \
 	$(LOCAL_PATH)/prebuilts/sepolicy \
 
 # Set up the local kernel.
 TARGET_KERNEL_SRC := hardware/bsp/kernel/qcom/qcom-msm-3.10
-# using 8916 config is intentional.
-TARGET_KERNEL_DEFCONFIG := msm8916-perf_defconfig
+
+# using 8916 config for 32-bit is intentional.
+ifeq ($(TARGET_DEVICE),apq8076_64)
+    TARGET_KERNEL_DEFCONFIG := msm-perf_defconfig
+else
+    TARGET_KERNEL_DEFCONFIG := msm8916-perf_defconfig
+endif
+
+# Add additional kernel configs.
 $(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc.kconf))
 
 # Default Keystore HAL.
