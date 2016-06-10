@@ -95,6 +95,11 @@ PRODUCT_COPY_FILES += \
 	device/qcom/apq8076/media/media_codecs_performance_8952.xml:system/etc/media_codecs_performance.xml \
 	device/qcom/apq8076/media/media_codecs_8952.xml:system/etc/media_codecs.xml
 
+# The scripts configure and enable USB features on MSM devices at startup.
+PRODUCT_COPY_FILES += \
+        device/qcom/common/rootdir/etc/init.qcom.usb.rc:root/init.qcom.usb.rc \
+        device/qcom/common/rootdir/etc/init.qcom.usb.sh:root/init.qcom.usb.sh \
+
 # Include prebuilts to detect audio devices.
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/prebuilts/audio.rc:system/etc/init/audio.rc \
