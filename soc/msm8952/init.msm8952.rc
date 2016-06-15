@@ -39,6 +39,10 @@ on fs
 
     chown bluetooth net_bt_stack /dev/smd2
     chown bluetooth net_bt_stack /dev/smd3
+    chown system system /dev/ion
+    chown system drmrpc /dev/qseecom
+    chmod 0664 /dev/ion
+    chmod 0660 /dev/qseecom
 
 on post-fs-data
     mkdir /data/camera 0770 media camera
