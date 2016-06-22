@@ -16,24 +16,35 @@
 
 WLAN_BSP_SRC = hardware/bsp/qcom/peripheral/wifi/wcn3620
 
+WLAN_BIN_SRC_PATH = hardware/bsp/kernel/qcom/qcom-msm-3.10/drivers/staging/prima/firmware_bin/
+
 ifeq ($(TARGET_DEVICE),apq8076_64)
 WLAN_BIN_SRC = device/qcom/apq8076/firmware/wlan/prima/
 else
 WLAN_BIN_SRC = device/qcom/$(TARGET_DEVICE)/firmware/wlan/prima/
 endif
 
+
 FIRMWARE_DST = system/vendor/firmware
 
 # WiFi driver -- loaded by drivers/staging/prima.
 WLAN_FIRMWARE_DST = $(FIRMWARE_DST)/wlan/prima
+
 PRIMA_FILES = \
   WCNSS_qcom_cfg.ini \
-  WCNSS_qcom_wlan_nv.bin \
-  WCNSS_wlan_dictionary.dat
+  WCNSS_qcom_wlan_nv.bin
+
+PRIMA_FILES_PATH = \
+  WCNSS_cfg.dat
+
 PRIMA_COPY_FILES += \
   $(join $(patsubst %, $(WLAN_BIN_SRC)/%, $(PRIMA_FILES)), $(patsubst %, :$(WLAN_FIRMWARE_DST)/%, $(PRIMA_FILES)))
 
+PRIMA_COPY_FILES += \
+  $(join $(patsubst %, $(WLAN_BIN_SRC_PATH)/%, $(PRIMA_FILES_PATH)), $(patsubst %, :$(WLAN_FIRMWARE_DST)/%, $(PRIMA_FILES_PATH)))
+
 PRODUCT_COPY_FILES += $(PRIMA_COPY_FILES)
+
 WIFI_DRIVER_HAL_MODULE := wifi_driver.$(soc_name)
 WIFI_DRIVER_HAL_PERIPHERAL := wcn3620
 
