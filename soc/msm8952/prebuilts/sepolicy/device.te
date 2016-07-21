@@ -18,3 +18,9 @@ type qfp-daemon_data_file, file_type, data_file_type;
 type mdtp_device, dev_type;
 type dip_device, dev_type;
 type qce_device, dev_type;
+
+#SSR device
+type ssr_device, dev_type;
+
+#Ramdump device
+type ramdump_device, dev_type;
