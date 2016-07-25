@@ -43,6 +43,7 @@ on fs
     chown system drmrpc /dev/qseecom
     chmod 0664 /dev/ion
     chmod 0660 /dev/qseecom
+    chmod 0700 /system/etc/init.qcom.testscripts.sh
 
 on post-fs-data
     mkdir /data/camera 0770 media camera
@@ -82,6 +83,13 @@ on property:persist.sys.ssr.enable_ramdumps=1
 
 on property:persist.sys.ssr.enable_ramdumps=0
     write /sys/module/subsystem_restart/parameters/enable_ramdumps 0
+
+service qti-testscripts /system/bin/sh /system/etc/init.qcom.testscripts.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    seclabel u:r:qti-testscripts:s0
 
 on charger
 service adsprpcd /system/bin/adsprpcd
