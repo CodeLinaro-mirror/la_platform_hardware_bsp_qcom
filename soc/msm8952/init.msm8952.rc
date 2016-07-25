@@ -82,3 +82,9 @@ on property:persist.sys.ssr.enable_ramdumps=1
 
 on property:persist.sys.ssr.enable_ramdumps=0
     write /sys/module/subsystem_restart/parameters/enable_ramdumps 0
+
+on charger
+service adsprpcd /system/bin/adsprpcd
+    class main
+    user media
+    group media

@@ -10,3 +10,5 @@ type sysfs_smdcntl_open_timeout, fs_type, sysfs_type;
 # subsystem_ramdump files
 type ssr_ramdump_data_file, file_type, data_file_type;
 type sysfs_ramdump, sysfs_type, fs_type;
+# used for /dsp files
+type adsprpcd_file, file_type, mlstrustedobject;
