@@ -72,7 +72,7 @@ DEVICE_PACKAGES += \
 PRODUCT_COPY_FILES += \
 	device/qcom/apq8076/audio_policy.conf:system/etc/audio_policy.conf \
 	device/qcom/apq8076/audio_effects.conf:system/etc/audio_effects.conf \
-	device/qcom/apq8076/audio_output_policy.conf:system/etc/audio_output_policy.conf \
+	device/qcom/apq8076/audio_output_policy.conf:system/vendor/etc/audio_output_policy.conf \
 	device/qcom/apq8076/audio_platform_info_extcodec.xml:system/etc/audio_platform_info_extcodec.xml \
 	device/qcom/apq8076/mixer_paths.xml:system/etc/mixer_paths.xml \
 	device/qcom/apq8076/mixer_paths_wcd9306.xml:system/etc/mixer_paths_wcd9306.xml \
