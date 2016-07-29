@@ -144,3 +144,6 @@ PRODUCT_COPY_FILES += $(foreach file,$(SYSTEM_LIBS_64),\
 #etc firmware.
 PRODUCT_COPY_FILES += $(foreach file,$(ETC_FIRMWARE),\
         $(file):/system/etc/firmware/$(notdir $(file))) \
+
+PRODUCT_COPY_FILES += \
+        $(LOCAL_PATH)/init.firewall-concam-setup.sh:system/etc/init.firewall-concam-setup.sh

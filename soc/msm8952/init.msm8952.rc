@@ -96,3 +96,14 @@ service adsprpcd /system/bin/adsprpcd
     class main
     user media
     group media
+
+on property:firewall.init=1
+    start fwall-cc-init
+
+service fwall-cc-init /system/bin/sh /system/etc/init.firewall-concam-setup.sh
+    class main
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:brillo_service_setup:s0
