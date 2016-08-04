@@ -101,6 +101,14 @@ static bool interface_exists(const char* interface_name) {
 }
 
 static wifi_driver_error wifi_driver_initialize_qcwcn() {
+  char prop[PROPERTY_VALUE_MAX];
+  // read property "persist.qti.wifi.disable" and disable wifi if it is set.
+  if (property_get("persist.qti.wifi.disable", prop, "0")) {
+    int disable = atoi(prop);
+    if (disable)
+      return WIFI_ERROR_NOT_SUPPORTED;
+  }
+
   // Simply opening the file enables it.
   if (!open_and_close_file(kWcnssWlanEnableFile))
     return WIFI_ERROR_UNKNOWN;
