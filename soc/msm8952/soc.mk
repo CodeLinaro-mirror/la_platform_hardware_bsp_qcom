@@ -147,3 +147,10 @@ PRODUCT_COPY_FILES += $(foreach file,$(ETC_FIRMWARE),\
 
 PRODUCT_COPY_FILES += \
         $(LOCAL_PATH)/init.firewall-concam-setup.sh:system/etc/init.firewall-concam-setup.sh
+
+# Test product artifact
+ifeq ($(BOARD_PRODUCT_TEST_ARTIFACT),true)
+DEVICE_PACKAGES += \
+       libminijail_test \
+       brillo_camera_client
+endif
