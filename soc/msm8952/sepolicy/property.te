@@ -26,3 +26,7 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 type camera_prop, property_type;
+
+type ctl_perfd, property_type;
+type ctl_energy-awareness, property_type;
+type texture_cache_size_prop, property_type;

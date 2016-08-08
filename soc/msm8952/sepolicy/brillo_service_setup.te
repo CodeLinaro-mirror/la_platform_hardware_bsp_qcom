@@ -38,7 +38,7 @@ allow brillo_service_setup shell_exec:file read;
 allow brillo_service_setup shell_exec:file entrypoint;
 
 # Configure interfaces, routes and firewall rules.
-allow brillo_service_setup self:capability { net_admin net_raw };
+allow brillo_service_setup self:capability { net_admin net_raw fsetid };
 allow brillo_service_setup self:rawip_socket create;
 allow brillo_service_setup self:rawip_socket getopt;
 allow brillo_service_setup self:rawip_socket setopt;
@@ -52,6 +52,24 @@ allow_crash_reporter(brillo_service_setup)
 
 # Allow rootfs file open, read.
 allow brillo_service_setup rootfs:file { read open };
+
+allow brillo_service_setup brillo_setup_prop:property_service set;
+allow brillo_service_setup proc:file { write open };
+allow brillo_service_setup proc_meminfo:file { read open };
+allow brillo_service_setup self:capability dac_override;
+allow brillo_service_setup sysfs:dir { read open };
+allow brillo_service_setup sysfs:file { write read getattr open };
+allow brillo_service_setup sysfs_devices_system_cpu:file write;
+allow brillo_service_setup sysfs_lowmemorykiller:file { write open getattr setattr };
+allow brillo_service_setup toolbox_exec:file { read getattr open execute execute_no_trans };
+
+# Set ctl.energy-awareness property.
+set_prop(brillo_service_setup, ctl_energy-awareness);
+
+# Set ctl.perfd property.
+set_prop(brillo_service_setup, ctl_perfd);
+
+set_prop(brillo_service_setup, texture_cache_size_prop);
 
 # Quiet logging.
 dontaudit brillo_service_setup kernel:system module_request;
