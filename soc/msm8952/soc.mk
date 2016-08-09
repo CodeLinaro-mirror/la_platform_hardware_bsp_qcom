@@ -57,6 +57,7 @@ AUDIO_FEATURE_ENABLED_MULTI_VOICE_SESSIONS := true
 AUDIO_FEATURE_ENABLED_VOICE_CONCURRENCY := true
 AUDIO_FEATURE_ENABLED_WFD_CONCURRENCY := true
 BOARD_USES_SRS_TRUEMEDIA := true
+BOARD_SUPPORTS_SOUND_TRIGGER := true
 AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := true
 AUDIO_FEATURE_ENABLED_ACDB_LICENSE := true
 DOLBY_DAP_HW_QDSP_HAL_API := true
@@ -79,6 +80,11 @@ PRODUCT_COPY_FILES += \
 	device/qcom/apq8076/mixer_paths_wcd9326.xml:system/etc/mixer_paths_wcd9326.xml \
 	device/qcom/apq8076/mixer_paths_wcd9330.xml:system/etc/mixer_paths_wcd9330.xml \
 	device/qcom/apq8076/mixer_paths_wcd9335.xml:system/etc/mixer_paths_wcd9335.xml \
+	device/qcom/apq8076/sound_trigger_mixer_paths.xml:system/etc/sound_trigger_mixer_paths.xml \
+	device/qcom/apq8076/sound_trigger_mixer_paths_wcd9306.xml:system/etc/sound_trigger_mixer_paths_wcd9306.xml \
+	device/qcom/apq8076/sound_trigger_mixer_paths_wcd9330.xml:system/etc/sound_trigger_mixer_paths_wcd9330.xml \
+	device/qcom/apq8076/sound_trigger_mixer_paths_wcd9335.xml:system/etc/sound_trigger_mixer_paths_wcd9335.xml \
+	device/qcom/apq8076/sound_trigger_platform_info.xml:system/etc/sound_trigger_platform_info.xml \
 	device/qcom/apq8076/media/media_codecs_performance_8952.xml:system/etc/media_codecs_performance.xml \
 	device/qcom/apq8076/media/media_codecs_8952.xml:system/etc/media_codecs.xml
 
