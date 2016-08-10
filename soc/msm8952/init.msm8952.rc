@@ -19,6 +19,8 @@ import init.qcom.usb.rc
 on early-init
     mkdir /firmware 0700 system system
     mkdir /dsp 0700 media media
+    mount debugfs debugfs /sys/kernel/debug
+
 on init
     symlink /dev/block/platform/soc.0/7824900.sdhci/by-name /dev/block/by-name
     write /sys/class/android_usb/android0/iSerial ${ro.serialno}
