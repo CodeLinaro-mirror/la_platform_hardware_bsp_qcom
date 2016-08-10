@@ -152,5 +152,8 @@ PRODUCT_COPY_FILES += \
 ifeq ($(BOARD_PRODUCT_TEST_ARTIFACT),true)
 DEVICE_PACKAGES += \
        libminijail_test \
-       brillo_camera_client
+       brillo_camera_client \
+       audio_hal_playback_test \
+       audio_hal_record_test \
+       brillo_audio_test
 endif
