@@ -184,3 +184,10 @@ endif
 
 DEVICE_PACKAGES += \
        reboot-daemon
+
+PRODUCT_COPY_FILES += \
+        device/qcom/common/sec_config:system/etc/sec_config
+
+# Script to setup symbolic links to firmware directory
+PRODUCT_COPY_FILES += \
+        device/qcom/apq8076/init.qcom.modem_links.sh:system/etc/init.qcom.modem_links.sh

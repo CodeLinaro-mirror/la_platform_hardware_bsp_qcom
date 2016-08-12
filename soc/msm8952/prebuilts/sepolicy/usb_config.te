@@ -28,9 +28,9 @@
 type usb_config, domain;
 domain_auto_trans(init,shell_exec, usb_config);
 allow usb_config rootfs:file { read open };
-allow usb_config self:capability chown;
+allow usb_config self:capability { chown fsetid };
 allow usb_config shell_exec:file { read entrypoint };
-allow usb_config sysfs:file rw_file_perms;
+allow usb_config sysfs:file { setattr rw_file_perms };
 allow usb_config toolbox_exec:file { read getattr open execute execute_no_trans };
 unix_socket_connect(usb_config, property, init)
 allow usb_config system_prop:property_service set;

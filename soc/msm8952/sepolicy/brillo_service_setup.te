@@ -52,6 +52,10 @@ allow_crash_reporter(brillo_service_setup)
 
 # Allow rootfs file open, read.
 allow brillo_service_setup rootfs:file { read open };
+allow brillo_service_setup rootfs:dir read;
+
+allow brillo_service_setup firmware_file:dir { search read open getattr };
+allow brillo_service_setup firmware_file:file { read open getattr };
 
 allow brillo_service_setup brillo_setup_prop:property_service set;
 allow brillo_service_setup proc:file { write open };

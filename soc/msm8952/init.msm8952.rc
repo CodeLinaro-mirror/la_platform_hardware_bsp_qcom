@@ -169,3 +169,14 @@ service msm_irqbal_lb /system/bin/msm_irqbalance -f /system/vendor/etc/msm_irqba
     user root
     group root
     disabled
+
+service irsc_util /system/bin/irsc_util "/etc/sec_config"
+    class core
+    user root
+    oneshot
+
+service qcom-modem-lnk /system/bin/sh /system/etc/init.qcom.modem_links.sh
+    class main
+    user root
+    oneshot
+    seclabel u:r:brillo_service_setup:s0
