@@ -85,8 +85,8 @@ PRODUCT_COPY_FILES += \
 	device/qcom/apq8076/sound_trigger_mixer_paths_wcd9330.xml:system/etc/sound_trigger_mixer_paths_wcd9330.xml \
 	device/qcom/apq8076/sound_trigger_mixer_paths_wcd9335.xml:system/etc/sound_trigger_mixer_paths_wcd9335.xml \
 	device/qcom/apq8076/sound_trigger_platform_info.xml:system/etc/sound_trigger_platform_info.xml \
-	device/qcom/apq8076/media/media_codecs_performance_8952.xml:system/etc/media_codecs_performance.xml \
-	device/qcom/apq8076/media/media_codecs_8952.xml:system/etc/media_codecs.xml
+	device/qcom/apq8076/media/media_codecs_performance_8956_v1.xml:system/etc/media_codecs_performance.xml \
+	device/qcom/apq8076/media/media_codecs_8956_v1.xml:system/etc/media_codecs.xml
 
 # The scripts configure and enable USB features on MSM devices at startup.
 PRODUCT_COPY_FILES += \
