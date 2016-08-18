@@ -28,6 +28,7 @@
 # camera properties
 camera.                   u:object_r:camera_prop:s0
 persist.camera.           u:object_r:camera_prop:s0
+persist.cameradbg.        u:object_r:camera_prop:s0
 
 # qcom-post-boot properties
 ctl.perfd                 u:object_r:ctl_perfd:s0

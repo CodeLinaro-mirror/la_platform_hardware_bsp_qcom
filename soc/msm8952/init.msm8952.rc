@@ -68,6 +68,17 @@ service concam /system/vendor/bin/concam-webserver-zygote
     user  media
     group media camera audio inet
 
+service ipcam_srv system/vendor/bin/ipcam_test -c /data/misc/media/extra_modes/day_mode5_30fps_config.txt
+    oneshot
+    disabled
+    class main
+    user  media
+    group media camera audio inet input
+
+on property:persist.cameradbg.auto.start=enabled
+    start ipcam_srv
+
+
 service ssr_setup /system/bin/ssr_setup
     oneshot
     disabled

@@ -55,3 +55,4 @@ set_prop(mediaserver, camera_prop);
 #allow IPCam service
 allow mediaserver qipcam_service:service_manager add;
 allow mediaserver concam:binder call;
+allow mediaserver ipcam_testd:binder call;
