@@ -28,3 +28,8 @@
 # camera properties
 camera.                   u:object_r:camera_prop:s0
 persist.camera.           u:object_r:camera_prop:s0
+
+# qcom-post-boot properties
+ctl.perfd                 u:object_r:ctl_perfd:s0
+ctl.energy-awareness      u:object_r:ctl_energy-awareness:s0
+ro.hwui.texture_cache_size    u:object_r:texture_cache_size_prop:s0

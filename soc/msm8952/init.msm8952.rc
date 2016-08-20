@@ -47,6 +47,9 @@ on fs
     chmod 0660 /dev/qseecom
     chmod 0700 /system/etc/init.qcom.testscripts.sh
 
+on property:dev.bootcomplete=1
+    start qcom-post-boot
+
 on post-fs-data
     mkdir /data/camera 0770 media camera
     mkdir /data/misc/camera 0771 camera camera
@@ -108,4 +111,11 @@ service fwall-cc-init /system/bin/sh /system/etc/init.firewall-concam-setup.sh
     group root
     oneshot
     disabled
+    seclabel u:r:brillo_service_setup:s0
+
+service qcom-post-boot /system/bin/sh /system/etc/init.qcom.post_boot.sh
+    class main
+    user root
+    disabled
+    oneshot
     seclabel u:r:brillo_service_setup:s0
