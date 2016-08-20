@@ -161,5 +161,14 @@ DEVICE_PACKAGES += \
        brillo_camera_client \
        audio_hal_playback_test \
        audio_hal_record_test \
-       brillo_audio_test
+       brillo_audio_test \
+       crash_reporter_tests \
+       libweave_test \
+       metrics_collector_tests \
+       metricsd_tests \
+       apmanager_test \
+       libnativepower_tests \
+       nativepowerman_tests \
+       shill_test \
+       weaved_test
 endif
