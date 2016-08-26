@@ -44,6 +44,8 @@ iptables_live555_setup() {
 iptables_stream() {
   ${BINPATH}/iptables -A INPUT -p tcp --dport 8899 -j ACCEPT -w
   ${BINPATH}/iptables -A INPUT -p tcp --dport 8900 -j ACCEPT -w
+  ${BINPATH}/iptables -A INPUT -p tcp --dport 8901 -j ACCEPT -w
+  ${BINPATH}/iptables -A INPUT -p tcp --dport 8902 -j ACCEPT -w
   ${BINPATH}/iptables -A INPUT -p tcp --dport 55555 -j ACCEPT -w
   ${BINPATH}/iptables -A INPUT -p tcp --dport 55556 -j ACCEPT -w
 }
@@ -61,6 +63,8 @@ ip6tables_live555_setup() {
 ip6tables_stream() {
   ${BINPATH}/ip6tables -A INPUT -p tcp --dport 8899 -j ACCEPT -w
   ${BINPATH}/ip6tables -A INPUT -p tcp --dport 8900 -j ACCEPT -w
+  ${BINPATH}/ip6tables -A INPUT -p tcp --dport 8901 -j ACCEPT -w
+  ${BINPATH}/ip6tables -A INPUT -p tcp --dport 8902 -j ACCEPT -w
   ${BINPATH}/ip6tables -A INPUT -p tcp --dport 55555 -j ACCEPT -w
   ${BINPATH}/ip6tables -A INPUT -p tcp --dport 55556 -j ACCEPT -w
 }
