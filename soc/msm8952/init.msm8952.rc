@@ -180,3 +180,8 @@ service qcom-modem-lnk /system/bin/sh /system/etc/init.qcom.modem_links.sh
     user root
     oneshot
     seclabel u:r:brillo_service_setup:s0
+
+#start init_mss
+service init_mss /system/bin/init_mss
+    class main
+    user root

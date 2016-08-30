@@ -26,6 +26,7 @@
 /system/vendor/bin/concam-webserver-zygote   u:object_r:concam_exec:s0
 /system/vendor/bin/ipcam_test                u:object_r:ipcam_testd_exec:s0
 /system/bin/irsc_util                        u:object_r:irsc_util_exec:s0
+/system/bin/init_mss                         u:object_r:init_mss_exec:s0
 
 /system/bin/diagrebootapp                    u:object_r:diag_reboot_exec:s0
 /system/bin/reboot-daemon                    u:object_r:diag_reboot_exec:s0
