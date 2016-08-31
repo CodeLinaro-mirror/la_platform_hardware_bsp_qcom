@@ -65,6 +65,7 @@ DOLBY_UDC_MULTICHANNEL_PCM_OFFLOAD := false
 MM_AUDIO_ENABLED_FTM := true
 MM_AUDIO_ENABLED_SAFX := true
 TARGET_USES_QCOM_MM_AUDIO := true
+AUDIO_FEATURE_ENABLED_QTI_EXTN := true
 # Include Audio HAL implementation.
 DEVICE_PACKAGES += \
 	audio.primary.$(soc_name)
