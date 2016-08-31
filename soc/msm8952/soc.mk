@@ -16,7 +16,7 @@
 
 LOCAL_PATH := hardware/bsp/qcom/soc/msm8952
 
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=msm8952 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk androidboot.selinux=enforcing
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=msm8952 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 androidboot.selinux=enforcing
 
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/init.msm8952.rc:root/init.msm8952.rc \
@@ -39,7 +39,11 @@ else
 endif
 
 # Add additional kernel configs.
-$(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc.kconf))
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+    $(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc-eng.kconf))
+else
+    $(call add_kernel_configs, $(realpath $(LOCAL_PATH)/soc.kconf))
+endif
 
 # Default Keystore HAL.
 DEVICE_PACKAGES += \
