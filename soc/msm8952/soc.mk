@@ -163,6 +163,10 @@ DEVICE_PACKAGES += \
        audio_hal_playback_test \
        audio_hal_record_test \
        brillo_audio_test \
+       hal_play \
+       hal_multi_rec \
+       tinymix \
+       tinyplay \
        crash_reporter_tests \
        libweave_test \
        metrics_collector_tests \
