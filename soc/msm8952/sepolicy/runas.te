@@ -31,6 +31,6 @@ allow runas mediaserver:fd use;
 allow runas mediaserver:fifo_file { write read getattr };
 allow runas mediaserver:unix_dgram_socket { read write };
 allow runas toolbox_exec:file { getattr execute read open };
-allow runas video_device:chr_file { read write };
+allow runas video_device:chr_file { read write ioctl getattr };
 allow runas toolbox_exec:file execute_no_trans;
 allow runas qdsp_device:chr_file read;
