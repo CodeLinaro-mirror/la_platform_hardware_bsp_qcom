@@ -22,6 +22,8 @@
 /data/misc/modem_config(/.*)?                          u:object_r:modem_config_file:s0
 
 /dev/block/mmcblk0                                     u:object_r:mmc_block_device:s0
+/dev/block/mmcblk0p16                                  u:object_r:mmc_block_device:s0
+/dev/block/mmcblk0p24                                  u:object_r:mmc_block_device:s0
 
 /sys/bus/esoc(/.*)?                                    u:object_r:sysfs_esoc:s0
 
