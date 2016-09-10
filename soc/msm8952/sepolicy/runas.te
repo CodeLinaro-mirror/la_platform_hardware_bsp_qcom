@@ -34,3 +34,10 @@ allow runas toolbox_exec:file { getattr execute read open };
 allow runas video_device:chr_file { read write ioctl getattr };
 allow runas toolbox_exec:file execute_no_trans;
 allow runas qdsp_device:chr_file read;
+
+allow runas device:fifo_file read;
+allow runas diag_reboot:fd use;
+allow runas system_file:file execute_no_trans;
+allow runas property_socket:sock_file write;
+allow runas init:unix_stream_socket connectto;
+allow runas powerctl_prop:property_service set;

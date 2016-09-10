@@ -54,6 +54,10 @@ on post-fs-data
     mkdir /data/camera 0770 media camera
     mkdir /data/misc/camera 0771 camera camera
 
+on post-fs
+   start reboot-reg
+   start diag-reboot
+
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
     class late_start
@@ -107,7 +111,6 @@ service qti-testscripts /system/bin/sh /system/etc/init.qcom.testscripts.sh
     oneshot
     seclabel u:r:qti-testscripts:s0
 
-on charger
 service adsprpcd /system/bin/adsprpcd
     class main
     user media
@@ -130,3 +133,12 @@ service qcom-post-boot /system/bin/sh /system/etc/init.qcom.post_boot.sh
     disabled
     oneshot
     seclabel u:r:brillo_service_setup:s0
+
+service diag-reboot /system/bin/reboot-daemon
+    class main
+    user root
+
+service reboot-reg /system/bin/diagrebootapp
+    class main
+    user system
+    group qcom_diag rebooters
