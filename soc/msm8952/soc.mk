@@ -181,3 +181,6 @@ DEVICE_PACKAGES += \
        shill_test \
        weaved_test
 endif
+
+DEVICE_PACKAGES += \
+       reboot-daemon
