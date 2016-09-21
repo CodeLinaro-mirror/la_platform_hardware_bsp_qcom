@@ -67,3 +67,8 @@ allow mediaserver toolbox_exec:file { read getattr open execute };
 allow mediaserver mmc_block_device:blk_file { r_file_perms read write };
 allow mediaserver firmware_file:dir search;
 allow mediaserver adsprpcd_file:dir search;
+# for thermal sock files
+unix_socket_connect(mediaserver, thermal, thermal-engine)
+
+#This is required for thermal sysfs access
+r_dir_file(mediaserver, sysfs_thermal);

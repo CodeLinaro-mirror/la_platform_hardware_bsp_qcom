@@ -116,6 +116,14 @@ service adsprpcd /system/bin/adsprpcd
     user media
     group media
 
+service thermal-engine /system/vendor/bin/thermal-engine
+    class main
+    user root
+    socket thermal-send-client stream 0666 system system
+    socket thermal-recv-client stream 0660 system system
+    socket thermal-recv-passive-client stream 0666 system system
+    group root
+
 on property:firewall.init=1
     start fwall-cc-init
 
