@@ -17,3 +17,7 @@ type adsprpcd_file, file_type, mlstrustedobject;
 
 #type for thermal-engine
 type thermal_socket, file_type;
+
+#file type for irqbalance socket
+type msm_irqbalance_socket, file_type;
+type sysfs_rqstats, fs_type, sysfs_type;

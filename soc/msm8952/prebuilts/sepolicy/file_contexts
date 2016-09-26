@@ -68,3 +68,7 @@
 /sys/devices/virtual/thermal(/.*)?                      u:object_r:sysfs_thermal:s0
 /sys/devices/[^/]+bcl[^/]+(/.*)?                        u:object_r:sysfs_thermal:s0
 /sys/devices/platform/battery_current_limit             u:object_r:sysfs_thermal:s0
+
+/dev/socket/msm_irqbalance                              u:object_r:msm_irqbalance_socket:s0
+/system/bin/msm_irqbalance                              u:object_r:msm_irqbalanced_exec:s0
+/sys/devices/system/cpu/cpu0/rq-stats/*                 u:object_r:sysfs_rqstats:s0
