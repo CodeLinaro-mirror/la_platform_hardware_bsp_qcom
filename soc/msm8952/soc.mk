@@ -169,6 +169,8 @@ DEVICE_PACKAGES += \
        brillo_audio_test \
        hal_play \
        hal_multi_rec \
+       hal_play_kpi \
+       hal_rec_kpi \
        tinymix \
        tinyplay \
        crash_reporter_tests \
