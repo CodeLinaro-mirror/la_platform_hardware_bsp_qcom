@@ -30,3 +30,5 @@ type camera_prop, property_type;
 type ctl_perfd, property_type;
 type ctl_energy-awareness, property_type;
 type texture_cache_size_prop, property_type;
+type qemu_hw_mainkeys_prop, property_type;
+type msm_irqbalance_prop, property_type;

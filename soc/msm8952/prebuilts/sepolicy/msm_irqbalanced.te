@@ -35,8 +35,14 @@ allow msm_irqbalanced { proc sysfs_devices_system_cpu }:file w_file_perms;
 allow msm_irqbalanced self:capability { setuid setgid dac_override };
 r_dir_file(msm_irqbalanced, sysfs_rqstats);
 
-allow msm_irqbalanced {
-    sysfs_devices_system_cpu
-    proc
-    sysfs
-}:file rw_file_perms;
+allow msm_irqbalanced sysfs:file { setattr rw_file_perms };
+allow msm_irqbalanced  shell_exec:file { read entrypoint getattr open execute execute_no_trans };
+allow msm_irqbalanced toolbox_exec:file { read getattr open execute execute_no_trans };
+allow msm_irqbalanced proc:file { read getattr write open };
+allow msm_irqbalanced system_prop:property_service set;
+
+# Set qemu_hw_mainkeys property.
+set_prop(msm_irqbalanced, qemu_hw_mainkeys_prop);
+
+# Set ctl.msm_irqbal_lb property.
+set_prop(msm_irqbalanced, msm_irqbalance_prop);

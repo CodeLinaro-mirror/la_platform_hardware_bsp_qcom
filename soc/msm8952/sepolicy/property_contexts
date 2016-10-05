@@ -34,3 +34,6 @@ persist.cameradbg.        u:object_r:camera_prop:s0
 ctl.perfd                 u:object_r:ctl_perfd:s0
 ctl.energy-awareness      u:object_r:ctl_energy-awareness:s0
 ro.hwui.texture_cache_size    u:object_r:texture_cache_size_prop:s0
+qemu.hw.mainkeys          u:object_r:qemu_hw_mainkeys_prop:s0
+ctl.msm_irqbalance         u:object_r:msm_irqbalance_prop:s0
+ctl.msm_irqbal_lb          u:object_r:msm_irqbalance_prop:s0
