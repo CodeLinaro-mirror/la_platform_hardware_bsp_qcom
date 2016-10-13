@@ -33,9 +33,17 @@ TARGET_KERNEL_SRC := hardware/bsp/kernel/qcom/qcom-msm-3.10
 
 # using 8916 config for 32-bit is intentional.
 ifeq ($(TARGET_DEVICE),apq8076_64)
+  ifeq ($(TARGET_BUILD_VARIANT),eng)
+    TARGET_KERNEL_DEFCONFIG := msm_defconfig
+  else
     TARGET_KERNEL_DEFCONFIG := msm-perf_defconfig
+  endif
 else
+  ifeq ($(TARGET_BUILD_VARIANT),eng)
+    TARGET_KERNEL_DEFCONFIG := msm8916_defconfig
+  else
     TARGET_KERNEL_DEFCONFIG := msm8916-perf_defconfig
+  endif
 endif
 
 # Add additional kernel configs.
