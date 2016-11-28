@@ -51,6 +51,9 @@ allow thermal-engine self:socket create_socket_perms;
 allow thermal-engine thermal_socket:dir w_dir_perms;
 allow thermal-engine thermal_socket:sock_file create_file_perms;
 allow thermal-engine socket_device:dir w_dir_perms;
+allow thermal-engine sysfs:dir { read open search };
+allow thermal-engine sysfs:file { write read getattr open };
+allow thermal-engine tmpfs:chr_file rw_file_perms;
 
 # This is required for thermal sysfs access
 r_dir_file(thermal-engine, sysfs_thermal)

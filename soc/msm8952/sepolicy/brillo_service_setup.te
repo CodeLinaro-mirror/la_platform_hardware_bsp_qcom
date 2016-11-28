@@ -34,7 +34,7 @@ init_daemon_domain(brillo_service_setup)
 net_domain(brillo_service_setup)
 
 # Inherit open file to shell for script.
-allow brillo_service_setup shell_exec:file read;
+allow brillo_service_setup shell_exec:file { read execute open getattr };
 allow brillo_service_setup shell_exec:file entrypoint;
 
 # Configure interfaces, routes and firewall rules.
@@ -61,7 +61,7 @@ allow brillo_service_setup brillo_setup_prop:property_service set;
 allow brillo_service_setup proc:file { write open };
 allow brillo_service_setup proc_meminfo:file { read open };
 allow brillo_service_setup self:capability dac_override;
-allow brillo_service_setup sysfs:dir { read open };
+allow brillo_service_setup sysfs:dir { read open search };
 allow brillo_service_setup sysfs:file { write read getattr open };
 allow brillo_service_setup sysfs_devices_system_cpu:file write;
 allow brillo_service_setup sysfs_lowmemorykiller:file { write open getattr setattr };
@@ -79,3 +79,4 @@ set_prop(brillo_service_setup, texture_cache_size_prop);
 dontaudit brillo_service_setup kernel:system module_request;
 dontaudit brillo_service_setup sysfs_devices_system_cpu:dir search;
 dontaudit brillo_service_setup sysfs_devices_system_cpu:file r_file_perms;
+dontaudit brillo_service_setup sysfs_thermal:dir search;
