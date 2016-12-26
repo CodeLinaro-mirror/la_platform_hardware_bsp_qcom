@@ -142,6 +142,14 @@ service qcom-post-boot /system/bin/sh /system/etc/init.qcom.post_boot.sh
     oneshot
     seclabel u:r:brillo_service_setup:s0
 
+service qcom-early-boot /system/bin/sh /system/etc/init.qcom.debug.sh
+    class main
+    user root
+    disabled
+    oneshot
+    seclabel u:r:brillo_service_setup:s0
+
+
 service msm_irqbalanced /system/bin/sh /system/etc/init.msmirqbalance.sh
     class main
     user root

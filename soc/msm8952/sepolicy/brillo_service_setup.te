@@ -66,6 +66,7 @@ allow brillo_service_setup sysfs:file { write read getattr open };
 allow brillo_service_setup sysfs_devices_system_cpu:file write;
 allow brillo_service_setup sysfs_lowmemorykiller:file { write open getattr setattr };
 allow brillo_service_setup toolbox_exec:file { read getattr open execute execute_no_trans };
+allow brillo_service_setup debugfs_tracing:file { write open };
 
 # Set ctl.energy-awareness property.
 set_prop(brillo_service_setup, ctl_energy-awareness);
